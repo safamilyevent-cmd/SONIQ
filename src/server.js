@@ -16,9 +16,9 @@ function createServer() {
     const audioDir = path.join(root, 'audio');
     const dbPath = path.join(root, 'library.json');
     fs.mkdirSync(audioDir, { recursive: true });
-    let library = [];
-    try { library = JSON.parse(fs.readFileSync(dbPath, 'utf8')); } catch {}
-    const save = () => fs.writeFileSync(dbPath, JSON.stringify(library, null, 2));
+    let library = [], folders = ['Отбивки','Конкурсы','Танцы','Выходы','Финалы','Эффекты'], activeIds = [];
+    try { const saved = JSON.parse(fs.readFileSync(dbPath, 'utf8')); library = Array.isArray(saved) ? saved : (saved.library || []); if (saved.folders) folders = saved.folders; } catch {}
+    const save = () => fs.writeFileSync(dbPath, JSON.stringify({ library, folders }, null, 2));
     const safe = x => ({ id:x.id, name:x.name, folder:x.folder, duration:x.duration, filename:x.filename, size:x.size });
     const broadcast = payload => {
       const data = JSON.stringify(payload);
@@ -43,7 +43,7 @@ function createServer() {
       for (const list of Object.values(os.networkInterfaces())) for (const item of (list || [])) {
         if (item.family === 'IPv4' && !item.internal) addresses.push(item.address);
       }
-      res.json({ name:'SONIQ', port:3180, addresses, library:library.map(safe) });
+      res.json({ name:'SONIQ', port:3180, addresses, folders, activeIds, library:library.map(safe) });
     });
     app.get('/api/library', (req,res) => res.json(library.map(safe)));
     app.get('/api/audio/:id', (req,res) => {
@@ -66,8 +66,14 @@ function createServer() {
     app.post('/api/folders', (req,res) => {
       const folder = String(req.body.name || '').trim().slice(0,80);
       if (!folder) return res.status(400).json({error:'Введите название категории'});
-      broadcast({ type:'folders' });
-      res.json({ folder });
+      if (!folders.includes(folder)) folders.push(folder);
+      save(); broadcast({ type:'folders', folders });
+      res.json({ folder, folders });
+    });
+    app.post('/api/state', (req,res) => {
+      activeIds = Array.isArray(req.body.activeIds) ? req.body.activeIds.filter(id => typeof id === 'string') : [];
+      broadcast({ type:'state', activeIds });
+      res.json({ ok:true });
     });
     app.patch('/api/library/:id', (req,res) => {
       const item = library.find(x => x.id === req.params.id);
