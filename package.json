@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win"
+    "build:win": "electron-builder --win --publish never"
   },
   "dependencies": {
     "express": "^4.21.2",
@@ -50,7 +50,6 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
-    },
-    "artifactName": "SONIQ-${version}-${arch}.${ext}"
+    }
   }
 }
