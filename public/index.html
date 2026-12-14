@@ -12,6 +12,45 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#10141ef2;border-top:1px solid var(--line);backdrop-filter:blur(18px);padding:12px max(16px,calc((100vw - 1368px)/2)) calc(12px + env(safe-area-inset-bottom));z-index:5}.bottom-inner{display:flex;align-items:center;gap:18px}.now{min-width:160px;max-width:260px}.now b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now small{color:var(--muted);font-size:11px}.meters{display:flex;gap:5px;align-items:center;flex:1;min-width:80px}.meter{height:5px;flex:1;background:#293143;border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8d6cff,#35d39a)}.activecount{font-size:11px;color:var(--muted);white-space:nowrap}.stopall{background:linear-gradient(135deg,#ff6877,#c9364c);padding:12px 18px;border-radius:12px;font-weight:900;letter-spacing:.04em;white-space:nowrap}.master{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;white-space:nowrap}.master input{width:90px;accent-color:#9b7cff}.notice{margin-top:16px;padding:12px 14px;border-radius:12px;background:#211d35;color:#bdb0f4;font-size:12px;border:1px solid #42376a}.hidden{display:none!important}
 .remote-box{display:none;background:#171c28;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}.remote-box h3{margin:0 0 8px}.remote-box p{color:var(--muted);font-size:12px;margin:0 0 12px}.remote-url{font-size:14px;color:#c9baff;word-break:break-all}.remote .remote-box{display:block}.remote .hero p{display:none}.remote .stats,.remote .notice,.remote .actions,.remote .sidebar,.remote .switch,.remote .search,.remote .meters,.remote .master{display:none}.remote .workspace{display:block}.remote .mainpanel{padding:12px}.remote .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.remote .pad{min-height:112px}.remote .bottom{position:sticky;margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:12px}.remote .bottom-inner{flex-wrap:wrap}.remote .now{max-width:none;flex:1}.remote .stopall{width:100%;padding:16px}.remote .toolbar{margin-bottom:10px}
 @media(max-width:760px){.app{padding:16px 12px 110px}.hero{display:block}.hero .actions{margin-top:16px}.workspace{grid-template-columns:1fr}.sidebar{padding:12px}.folder-list{display:flex;gap:6px;overflow:auto}.folder{white-space:nowrap;margin:0}.side-title{display:none}.addfolder{width:auto;white-space:nowrap}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}.mainpanel{padding:13px}.toolbar{align-items:flex-start}.toolbar-left{width:100%;justify-content:space-between}.search{width:52%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pad{min-height:116px;padding:12px}.bottom-inner{gap:9px;flex-wrap:wrap}.now{min-width:0;flex:1}.meters{order:4;flex-basis:100%}.master input{width:65px}.stopall{padding:11px 13px}.activecount{display:none}.remote .app{padding:14px 10px}.remote .brand h1{font-size:20px}.remote .remote-box{padding:13px}.remote .pad{min-height:105px}.remote .pad strong{font-size:13px}}
+
+/* SONIQ sampler console redesign */
+:root{--bg:#090b11;--panel:#111722;--panel2:#1a2433;--line:#293448;--accent:#a78bfa}
+body{background:radial-gradient(ellipse at 50% -25%,#30205c 0,transparent 42%),linear-gradient(180deg,#0c1019,#080a10 72%);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.app{max-width:1600px;padding-top:18px}
+header{margin-bottom:18px;padding:10px 14px;background:#111722cc;border:1px solid #2a3448;border-radius:18px;box-shadow:0 12px 36px #0005}
+.logo{border-radius:12px;background:linear-gradient(145deg,#c4b5fd,#6d4ae8);box-shadow:0 0 28px #8b5cf655}
+.hero{align-items:center;margin:0 0 16px;padding:17px 20px;border:1px solid #2c3549;border-radius:18px;background:linear-gradient(110deg,#171d2b,#111722 70%,#201a35)}
+.hero h2{font-size:25px;letter-spacing:-.03em;margin:4px 0}
+.hero p{font-size:12px}
+.hero .eyebrow{font-size:10px}
+.stats{display:none}
+.workspace{grid-template-columns:205px minmax(0,1fr);gap:14px}
+.sidebar,.mainpanel{background:linear-gradient(160deg,#151c29,#10151f);border-color:#2a3549;border-radius:18px;box-shadow:0 14px 34px #0003}
+.sidebar{padding:13px}
+.mainpanel{padding:18px}
+.side-title{font-size:10px;letter-spacing:.18em}
+.folder{padding:12px 10px;border:1px solid transparent;font-weight:650;font-size:13px}
+.folder.active{background:linear-gradient(100deg,#382b61,#24233b);border-color:#6650a2;box-shadow:inset 3px 0 #ad91ff}
+.folder-icon{background:#252f41}
+.toolbar{padding-bottom:13px;border-bottom:1px solid #283246;margin-bottom:16px}
+.toolbar h3{font-size:18px;letter-spacing:-.02em}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pad{min-height:158px;aspect-ratio:1.12;border-radius:17px;padding:15px;background:linear-gradient(145deg,#303b50,#161d2a)!important;border:1px solid #ffffff20;box-shadow:inset 0 1px #ffffff18,0 8px 18px #0004}
+.pad:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff0d;border-radius:12px;pointer-events:none}
+.pad:hover{transform:translateY(-3px);filter:brightness(1.16)}
+.pad.playing{outline:2px solid #42e6ad;box-shadow:0 0 0 5px #35d39a20,0 0 28px #35d39a25,inset 0 1px #ffffff30}
+.pad-icon{font-size:28px;filter:drop-shadow(0 3px 4px #0008)}
+.playmark{font-size:9px;font-weight:900;letter-spacing:.08em;background:#080b12a8;border:1px solid #ffffff1a}
+.pad strong{font-size:14px;font-weight:800;text-shadow:0 2px 5px #0008}
+.pad small{font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+.empty{background:#101722;border-color:#3b465b}
+.bottom{background:#0b0f18f5;border-top:1px solid #39445a;box-shadow:0 -12px 36px #0005}
+.stopall{box-shadow:0 5px 18px #e5485b35}
+.btn{border-radius:11px}
+.btn.primary{box-shadow:0 5px 18px #805be755}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pad{min-height:125px;aspect-ratio:1.08}.hero{padding:14px}.hero h2{font-size:22px}.sidebar{padding:10px}.folder{padding:9px 10px}}
+
 </style></head><body><div class="app">
 <header><div class="brand"><div class="logo">S</div><div><h1>SONIQ</h1><small>SOUND SAMPLER</small></div></div><div class="status"><i class="dot" id="dot"></i><span id="statusText">Подключение…</span></div></header>
 <section class="hero"><div><div class="eyebrow">LIVE AUDIO CONTROL</div><h2>Звук под рукой.</h2><p>Запускай отбивки, конкурсные треки и эффекты. Несколько звуков могут звучать одновременно.</p></div><div class="actions"><label class="btn primary" for="fileInput">＋ Загрузить аудио</label><input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.opus" multiple hidden><button class="btn" id="newFolderBtn">＋ Категория</button></div></section>
@@ -39,14 +78,15 @@ function setupAudio(){if(!audioCtx){audioCtx=new(window.AudioContext||window.web
 async function play(id){if(remote){await command('play',id);return}if(active.has(id)){stop(id);return}const x=items.find(i=>i.id===id);if(!x)return;setupAudio();const audio=new Audio('/api/audio/'+encodeURIComponent(id));audio.preload='auto';const source=audioCtx.createMediaElementSource(audio),gain=audioCtx.createGain();source.connect(gain);gain.connect(masterGain);const entry={audio,source,gain};active.set(id,entry);publishState();audio.addEventListener('ended',()=>stop(id),{once:true});audio.addEventListener('error',()=>{stop(id);alert('Ошибка чтения аудиофайла: '+x.name)},{once:true});audio.play().then(()=>updatePlayer(x)).catch(()=>{stop(id);alert('Не удалось запустить аудио')});render()}
 function stop(id){const e=active.get(id);if(!e)return;e.audio.pause();e.audio.currentTime=0;try{e.source.disconnect();e.gain.disconnect()}catch{}active.delete(id);publishState();render();updatePlayer()}
 function stopAll(){if(remote){command('stopAll');return}for(const id of [...active.keys()])stop(id);$('nowTitle').textContent='Ничего не воспроизводится';$('nowSub').textContent='Все каналы остановлены'}
-function publishState(){if(!remote)fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({activeIds:[...active.keys()]})}).catch(()=>{})}\nfunction updatePlayer(x){if(x){$('nowTitle').textContent=x.name;$('nowSub').textContent='Воспроизводится · '+x.folder}else if(!active.size){$('nowTitle').textContent='Ничего не воспроизводится';$('nowSub').textContent='Готов к запуску'}else{$('nowTitle').textContent=active.size+' звуков одновременно';$('nowSub').textContent='Независимое воспроизведение'}}
+function publishState(){if(!remote)fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({activeIds:[...active.keys()]})}).catch(()=>{})}
+function updatePlayer(x){if(x){$('nowTitle').textContent=x.name;$('nowSub').textContent='Воспроизводится · '+x.folder}else if(!active.size){$('nowTitle').textContent='Ничего не воспроизводится';$('nowSub').textContent='Готов к запуску'}else{$('nowTitle').textContent=active.size+' звуков одновременно';$('nowSub').textContent='Независимое воспроизведение'}}
 async function command(action,id,value){try{await api('/api/command',{method:'POST',body:JSON.stringify({action,id,value})})}catch(e){console.error(e)}}
 function handleCommand(m){if(m.action==='play')play(m.id);if(m.action==='stop')stop(m.id);if(m.action==='stopAll')stopAll();if(m.action==='volume')setVolume(m.value);if(m.action==='selectFolder'){selected=m.value;render()}}
 function setVolume(v){$('masterVol').value=v;if(masterGain)masterGain.gain.setTargetAtTime(v/100,audioCtx.currentTime,.015)}
-async function upload(files){const data=new FormData();for(const f of files)data.append('audio',f);data.append('folder',selected==='Все звуки'?'Отбивки':selected);await fetch('/api/upload',{method:'POST',body:data});}
+async function upload(files){if(!files||!files.length)return;const data=new FormData();for(const f of files)data.append('audio',f);data.append('folder',selected==='Все звуки'?'Отбивки':selected);const r=await fetch('/api/upload',{method:'POST',body:data});if(!r.ok)throw new Error('Сервер отклонил загрузку: '+r.status+' '+await r.text());const result=await r.json();if(!result.added||!result.added.length)throw new Error('Файл не был добавлен. Проверь формат аудио.');items=await api('/api/library');render();$('statusText').textContent='Добавлено файлов: '+result.added.length;setTimeout(()=>$('statusText').textContent='Сервер SONIQ активен',2500);}
 async function deleteItem(id){if(!confirm('Удалить этот файл из SONIQ?'))return;await api('/api/library/'+id,{method:'DELETE'})}
 async function renameItem(id){const x=items.find(i=>i.id===id),name=prompt('Новое название:',x.name);if(name&&name.trim())await api('/api/library/'+id,{method:'PATCH',body:JSON.stringify({name:name.trim()})})}
 function stopRemote(id){command('stop',id)}
 async function addFolder(){const name=prompt('Название категории:');if(!name||!name.trim())return;const v=name.trim();if(!folders.includes(v)){await api('/api/folders',{method:'POST',body:JSON.stringify({name:v})});folders.push(v);selected=v;render()}}
-$('fileInput').onchange=e=>{upload([...e.target.files]).catch(err=>alert('Ошибка загрузки: '+err.message));e.target.value=''};$('newFolderBtn').onclick=addFolder;$('addFolder').onclick=addFolder;$('search').oninput=render;$('gridBtn').onclick=()=>{view='grid';$('gridBtn').classList.add('active');$('listBtn').classList.remove('active');render()};$('listBtn').onclick=()=>{view='list';$('listBtn').classList.add('active');$('gridBtn').classList.remove('active');render()};$('stopAll').onclick=stopAll;$('masterVol').oninput=e=>{if(remote)command('volume',null,+e.target.value);else setVolume(+e.target.value)};init();
+$('fileInput').onchange=async e=>{const files=[...e.target.files];try{await upload(files)}catch(err){alert('Не удалось добавить аудио. '+err.message);console.error(err)}finally{e.target.value=''}};$('newFolderBtn').onclick=addFolder;$('addFolder').onclick=addFolder;$('search').oninput=render;$('gridBtn').onclick=()=>{view='grid';$('gridBtn').classList.add('active');$('listBtn').classList.remove('active');render()};$('listBtn').onclick=()=>{view='list';$('listBtn').classList.add('active');$('gridBtn').classList.remove('active');render()};$('stopAll').onclick=stopAll;$('masterVol').oninput=e=>{if(remote)command('volume',null,+e.target.value);else setVolume(+e.target.value)};init();
 </script></body></html>
