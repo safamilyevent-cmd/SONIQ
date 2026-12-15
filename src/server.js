@@ -16,9 +16,12 @@ function createServer() {
     const audioDir = path.join(root, 'audio');
     const dbPath = path.join(root, 'library.json');
     fs.mkdirSync(audioDir, { recursive: true });
-    let library = [], folders = ['Отбивки','Конкурсы','Танцы','Выходы','Финалы','Эффекты'], activeIds = [];
-    try { const saved = JSON.parse(fs.readFileSync(dbPath, 'utf8')); library = Array.isArray(saved) ? saved : (saved.library || []); if (saved.folders) folders = saved.folders; } catch {}
-    const save = () => fs.writeFileSync(dbPath, JSON.stringify({ library, folders }, null, 2));
+    let library = [], folders = ['Отбивки','Конкурсы','Танцы','Выходы','Финалы','Эффекты'], activeIds = [], banks = [];
+    try { const saved = JSON.parse(fs.readFileSync(dbPath, 'utf8')); library = Array.isArray(saved) ? saved : (saved.library || []); if (saved.folders) folders = saved.folders; if (Array.isArray(saved.banks)) banks = saved.banks; } catch {}
+    const makeBank = (name, index) => ({ id: crypto.randomUUID(), name, pads: Array.from({length:36}, (_, slot) => ({ slot, audioId:null, name:'', color:['#6650a4','#24677a','#8b5636','#356b51','#87466b','#52639a'][index % 6] })) });
+    if (!banks.length) banks = folders.map((name, index) => makeBank(name, index));
+    banks = banks.map((bank, index) => ({ id:bank.id || crypto.randomUUID(), name:String(bank.name || ('Банк '+(index+1))).slice(0,60), pads:Array.from({length:36},(_,slot)=>({slot,audioId:bank.pads?.[slot]?.audioId || null,name:String(bank.pads?.[slot]?.name || '').slice(0,80),color:/^#[0-9a-f]{6}$/i.test(bank.pads?.[slot]?.color || '') ? bank.pads[slot].color : '#6650a4'})) }));
+    const save = () => fs.writeFileSync(dbPath, JSON.stringify({ library, folders, banks }, null, 2));
     const safe = x => ({ id:x.id, name:x.name, folder:x.folder, duration:x.duration, filename:x.filename, size:x.size });
     const broadcast = payload => {
       const data = JSON.stringify(payload);
@@ -43,9 +46,28 @@ function createServer() {
       for (const list of Object.values(os.networkInterfaces())) for (const item of (list || [])) {
         if (item.family === 'IPv4' && !item.internal) addresses.push(item.address);
       }
-      res.json({ name:'SONIQ', port:3180, addresses, folders, activeIds, library:library.map(safe) });
+      res.json({ name:'SONIQ', port:3180, addresses, folders, banks, activeIds, library:library.map(safe) });
     });
     app.get('/api/library', (req,res) => res.json(library.map(safe)));
+    app.get('/api/banks', (req,res) => res.json(banks));
+    app.put('/api/banks', (req,res) => {
+      if (!Array.isArray(req.body.banks)) return res.status(400).json({error:'banks must be an array'});
+      if (req.body.banks.length > 100) return res.status(400).json({error:'Too many banks'});
+      const seen = new Set();
+      const next = req.body.banks.map((bank,index) => {
+        const id = String(bank.id || crypto.randomUUID());
+        if (seen.has(id)) throw new Error('Duplicate bank id'); seen.add(id);
+        const name = String(bank.name || ('Банк '+(index+1))).trim().slice(0,60) || ('Банк '+(index+1));
+        const pads = Array.from({length:36},(_,slot) => {
+          const p = bank.pads?.[slot] || {};
+          const audioId = typeof p.audioId === 'string' && library.some(x => x.id === p.audioId) ? p.audioId : null;
+          const color = /^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : '#6650a4';
+          return {slot,audioId,name:String(p.name || '').trim().slice(0,80),color};
+        });
+        return {id,name,pads};
+      });
+      banks = next; save(); broadcast({type:'banks',banks}); res.json({banks});
+    });
     app.get('/api/audio/:id', (req,res) => {
       const item = library.find(x => x.id === req.params.id);
       if (!item) return res.sendStatus(404);
