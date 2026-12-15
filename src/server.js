@@ -6,6 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
+const net = require('net');
+const QRCode = require('qrcode');
 
 function createServer() {
   return new Promise((resolve, reject) => {
@@ -16,6 +18,7 @@ function createServer() {
     const audioDir = path.join(root, 'audio');
     const dbPath = path.join(root, 'library.json');
     fs.mkdirSync(audioDir, { recursive: true });
+    let masterVolume = 85;
     let library = [], folders = ['Отбивки','Конкурсы','Танцы','Выходы','Финалы','Эффекты'], activeIds = [], banks = [];
     try { const saved = JSON.parse(fs.readFileSync(dbPath, 'utf8')); library = Array.isArray(saved) ? saved : (saved.library || []); if (saved.folders) folders = saved.folders; if (Array.isArray(saved.banks)) banks = saved.banks; } catch {}
     const makeBank = (name, index) => ({ id: crypto.randomUUID(), name, pads: Array.from({length:36}, (_, slot) => ({ slot, audioId:null, name:'', color:['#6650a4','#24677a','#8b5636','#356b51','#87466b','#52639a'][index % 6] })) });
@@ -46,7 +49,19 @@ function createServer() {
       for (const list of Object.values(os.networkInterfaces())) for (const item of (list || [])) {
         if (item.family === 'IPv4' && !item.internal) addresses.push(item.address);
       }
-      res.json({ name:'SONIQ', port:3180, addresses, folders, banks, activeIds, library:library.map(safe) });
+      res.json({ name:'SONIQ', port:3180, addresses, folders, banks, activeIds, masterVolume, library:library.map(safe) });
+    });
+    app.get('/api/qr/:ip', async (req,res) => {
+      const ip = req.params.ip;
+      const localAddresses = [];
+      for (const list of Object.values(os.networkInterfaces())) for (const item of (list || [])) {
+        if (item.family === 'IPv4' && !item.internal) localAddresses.push(item.address);
+      }
+      if (net.isIP(ip) !== 4 || !localAddresses.includes(ip)) return res.sendStatus(400);
+      try {
+        const svg = await QRCode.toString('http://' + ip + ':3180/?remote=1', { type:'svg', errorCorrectionLevel:'M', margin:2, width:280 });
+        res.type('image/svg+xml').send(svg);
+      } catch (error) { res.status(500).json({error:'QR generation failed'}); }
     });
     app.get('/api/library', (req,res) => res.json(library.map(safe)));
     app.get('/api/banks', (req,res) => res.json(banks));
@@ -113,7 +128,8 @@ function createServer() {
     app.post('/api/command', (req,res) => {
       const { action, id, value } = req.body || {};
       if (!['play','stop','stopAll','volume','selectFolder'].includes(action)) return res.status(400).json({error:'Unknown action'});
-      broadcast({ type:'command', action, id, value });
+      if (action === 'volume') masterVolume = Math.max(0, Math.min(100, Number(value) || 0));
+      broadcast({ type:'command', action, id, value:action === 'volume' ? masterVolume : value });
       res.json({ ok:true });
     });
     wss.on('connection', socket => {
