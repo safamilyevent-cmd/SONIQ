@@ -51,6 +51,39 @@ header{margin-bottom:18px;padding:10px 14px;background:#111722cc;border:1px soli
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pad{min-height:125px;aspect-ratio:1.08}.hero{padding:14px}.hero h2{font-size:22px}.sidebar{padding:10px}.folder{padding:9px 10px}}
 
+
+/* 6x6 programmable sampler bank */
+#samplerConsole{margin-top:14px;background:linear-gradient(155deg,#151c29,#0e131d);border:1px solid #2a3549;border-radius:20px;padding:16px;box-shadow:0 14px 34px #0004}
+body.soniq-bank .workspace,body.soniq-bank .notice{display:none!important}
+.bank-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bank-title{font-size:18px;font-weight:850}.bank-sub{font-size:11px;color:#929db1;margin-top:3px}
+.bank-actions{display:flex;gap:7px;flex-wrap:wrap}.bank-btn{background:#222c3d;border:1px solid #39465d;border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
+.bank-btn.primary{background:linear-gradient(135deg,#9e7dff,#6949d7);border:0}
+.bank-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 13px;margin-bottom:12px;border-bottom:1px solid #2b3548}
+.bank-tab{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:#1b2433;border:1px solid #303c52;border-radius:11px;padding:9px 12px;color:#c7d0df;font-size:12px;font-weight:750}
+.bank-tab.active{background:#382c5e;border-color:#8065c9;color:#fff}
+.bank-tab .move{font-size:10px;color:#b7a6ed}
+.padbank{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.soniq-pad{position:relative;min-width:0;aspect-ratio:1/0.92;border-radius:14px;border:1px solid #ffffff26;box-shadow:inset 0 1px #ffffff20,0 7px 16px #0004;padding:11px;background:linear-gradient(145deg,#6650a4,#222938);display:flex;flex-direction:column;justify-content:space-between;text-align:left;overflow:hidden}
+.soniq-pad:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff12;border-radius:10px;pointer-events:none}
+.soniq-pad:active{transform:scale(.97)}
+.soniq-pad.playing{outline:2px solid #35d39a;box-shadow:0 0 0 4px #35d39a22,0 0 20px #35d39a35}
+.soniq-pad.empty{background:linear-gradient(145deg,#1a2332,#111722);border:1px dashed #45516a;box-shadow:none;color:#8591a6}
+.pad-num{font-size:10px;color:#ffffff99;font-weight:800;letter-spacing:.1em}
+.pad-edit{position:absolute;right:8px;top:7px;z-index:2;background:#05070b66;border:1px solid #ffffff25;border-radius:7px;padding:4px 6px;font-size:11px}
+.pad-glyph{font-size:21px;line-height:1}.pad-label{font-size:12px;font-weight:850;line-height:1.15;overflow-wrap:anywhere;padding-right:4px}.pad-empty-label{font-size:11px;font-weight:700}
+.bank-empty-hint{font-size:11px;color:#8793a8;margin:12px 2px 0}
+.pad-editor,.connect-panel{position:fixed;inset:0;background:#05070bd9;z-index:30;display:grid;place-items:center;padding:18px}
+.pad-editor[hidden],.connect-panel[hidden]{display:none}
+.editor-card{width:min(440px,100%);background:#171e2b;border:1px solid #39465d;border-radius:18px;padding:18px;box-shadow:0 25px 90px #000b}
+.editor-card h3{margin:0 0 15px;font-size:18px}
+.editor-field{display:grid;gap:6px;margin:12px 0;color:#aeb9cb;font-size:12px;font-weight:700}
+.editor-field input,.editor-field select{width:100%;background:#0d131e;color:#fff;border:1px solid #3a465b;border-radius:10px;padding:11px}
+.editor-field input[type=color]{height:44px;padding:4px}
+.editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:900px){.padbank{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#samplerConsole{padding:11px;border-radius:15px}.padbank{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.soniq-pad{aspect-ratio:1/1.02;padding:9px;border-radius:11px}.pad-label{font-size:11px}.pad-glyph{font-size:18px}.bank-head{align-items:flex-start}.bank-title{font-size:16px}.bank-btn{padding:8px 9px;font-size:11px}}
+
 </style></head><body><div class="app">
 <header><div class="brand"><div class="logo">S</div><div><h1>SONIQ</h1><small>SOUND SAMPLER</small></div></div><div class="status"><i class="dot" id="dot"></i><span id="statusText">Подключение…</span></div></header>
 <section class="hero"><div><div class="eyebrow">LIVE AUDIO CONTROL</div><h2>Звук под рукой.</h2><p>Запускай отбивки, конкурсные треки и эффекты. Несколько звуков могут звучать одновременно.</p></div><div class="actions"><label class="btn primary" for="fileInput">＋ Загрузить аудио</label><input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.opus" multiple hidden><button class="btn" id="newFolderBtn">＋ Категория</button></div></section>
@@ -58,6 +91,34 @@ header{margin-bottom:18px;padding:10px 14px;background:#111722cc;border:1px soli
 <section class="stats"><div class="stat"><b id="trackCount">0</b><span>Файлов в библиотеке</span></div><div class="stat"><b id="playingCount">0</b><span>Сейчас воспроизводится</span></div><div class="stat"><b id="folderCount">6</b><span>Категорий</span></div></section>
 <div class="workspace"><aside class="sidebar"><div class="side-title">БИБЛИОТЕКА</div><div class="folder-list" id="folderList"></div><button class="addfolder" id="addFolder">＋ Создать категорию</button></aside>
 <main class="mainpanel"><div class="toolbar"><div class="toolbar-left"><h3 id="sectionTitle">Все звуки</h3><span id="sectionCount" style="color:var(--muted);font-size:12px">0 файлов</span></div><div class="toolbar-left"><input class="search" id="search" placeholder="⌕  Поиск трека…"><div class="switch"><button class="active" id="gridBtn">▦ Сетка</button><button id="listBtn">☷ Список</button></div></div></div><div id="tracks" class="grid"></div><div id="empty" class="empty"><b>Библиотека пока пуста</b>Загрузи аудиофайлы с компьютера.<br>Поддерживаются MP3, WAV, M4A, AAC, FLAC, OGG.</div></main></div>
+
+<section id="samplerConsole">
+ <div class="bank-head">
+  <div><div class="bank-title">ПЭДЫ · 6 × 6</div><div class="bank-sub">36 независимых звуковых ячеек в каждом банке</div></div>
+  <div class="bank-actions">
+   <button class="bank-btn" id="bankRename">Переименовать</button>
+   <button class="bank-btn" id="bankLeft">←</button><button class="bank-btn" id="bankRight">→</button>
+   <button class="bank-btn" id="connectButton">Подключение</button>
+   <button class="bank-btn primary" id="bankAdd">＋ Новая вкладка</button>
+  </div>
+ </div>
+ <div class="bank-tabs" id="bankTabs"></div>
+ <div class="padbank" id="padBank"></div>
+ <div class="bank-empty-hint">Нажми на пэд для запуска. Карандаш — назначить аудио, изменить название и цвет. Повторное нажатие останавливает звук.</div>
+</section>
+<div class="pad-editor" id="padEditor" hidden>
+ <div class="editor-card">
+  <h3 id="editorTitle">Настройка пэда</h3>
+  <label class="editor-field">Аудиофайл<select id="padAudio"><option value="">— Не назначен —</option></select></label>
+  <label class="editor-field">Название пэда<input id="padName" maxlength="80" placeholder="Например: Выход ведущего"></label>
+  <label class="editor-field">Цвет пэда<input id="padColor" type="color" value="#6650a4"></label>
+  <div class="editor-actions"><button class="bank-btn" id="padCancel">Отмена</button><button class="bank-btn primary" id="padSave">Сохранить</button></div>
+ </div>
+</div>
+<div class="connect-panel" id="connectPanel" hidden>
+ <div class="editor-card"><h3>Подключение телефона</h3><p style="color:#aeb9cb;font-size:13px">Открой этот адрес на телефоне, подключённом к той же Wi-Fi сети. Звук будет воспроизводиться на компьютере.</p><div id="connectAddresses" style="color:#c9baff;word-break:break-all;line-height:1.8"></div><div class="editor-actions"><button class="bank-btn primary" id="connectClose">Закрыть</button></div></div>
+</div>
+
 <div class="notice">Библиотека хранится на компьютере. Телефон работает как беспроводной пульт в той же Wi-Fi сети.</div></div>
 <div class="bottom"><div class="bottom-inner"><div class="now"><b id="nowTitle">Ничего не воспроизводится</b><small id="nowSub">Готов к запуску</small></div><div class="meters" id="meters"><div class="meter"><i></i></div></div><span class="activecount" id="activeLabel">0 активных</span><label class="master">MASTER <input type="range" id="masterVol" min="0" max="100" value="85"></label><button class="stopall" id="stopAll">■ STOP ALL</button></div></div>
 <script>
@@ -68,7 +129,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const colors=['#6548a9','#216d83','#9b542f','#356d56','#8b3f69','#53629a'];
 const colorFor=s=>{let n=0;for(const c of s)n=(n+c.charCodeAt(0))%colors.length;return colors[n]};
 async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{...(opts.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(opts.headers||{})}});if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()}
-function connect(){const proto=location.protocol==='https:'?'wss':'ws';ws=new WebSocket(proto+'://'+location.host);ws.onopen=()=>{$('statusText').textContent=remote?'Пульт подключён':'Сервер SONIQ активен';$('dot').style.background='var(--green)'};ws.onclose=()=>{$('statusText').textContent='Связь потеряна';$('dot').style.background='var(--red)';setTimeout(connect,1800)};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='hello'||m.type==='library'){items=m.items||[];render()}if(m.type==='folders'&&m.folders){folders=m.folders;render()}if(m.type==='state'&&remote){active.clear();for(const id of m.activeIds||[])active.set(id,{remote:true});render()}if(m.type==='command'&&!remote)handleCommand(m)}}
+function connect(){const proto=location.protocol==='https:'?'wss':'ws';ws=new WebSocket(proto+'://'+location.host);ws.onopen=()=>{$('statusText').textContent=remote?'Пульт подключён':'Сервер SONIQ активен';$('dot').style.background='var(--green)'};ws.onclose=()=>{$('statusText').textContent='Связь потеряна';$('dot').style.background='var(--red)';setTimeout(connect,1800)};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='hello'||m.type==='library'){items=m.items||[];render()}if(m.type==='banks'){bankData=m.banks||[];if(!currentBankId||!bankData.some(x=>x.id===currentBankId))currentBankId=bankData[0]?.id;renderBankUI()}if(m.type==='folders'&&m.folders){folders=m.folders;render()}if(m.type==='state'&&remote){active.clear();for(const id of m.activeIds||[])active.set(id,{remote:true});render()}if(m.type==='command'&&!remote)handleCommand(m)}}
 async function init(){try{const info=await api('/api/info');items=info.library;folders=[...new Set([...(info.folders||folders),...items.map(x=>x.folder)])];if(remote){active.clear();for(const id of info.activeIds||[])active.set(id,{remote:true})}$('remoteUrl').textContent=info.addresses.length?info.addresses.map(ip=>'http://'+ip+':'+info.port+'/?remote=1').join('   ·   '):'Подключи компьютер к Wi-Fi';render();connect()}catch(e){$('statusText').textContent='Ошибка локального сервера';console.error(e)}}
 function renderFolders(){const all=['Все звуки',...folders];$('folderList').innerHTML=all.map((f,i)=>'<div class="folder '+(selected===f?'active':'')+'" data-folder="'+esc(f)+'"><span class="folder-icon">'+(i?'▰':'♫')+'</span><span>'+esc(f)+'</span><span class="count">'+(i?items.filter(x=>x.folder===f).length:items.length)+'</span></div>').join('');document.querySelectorAll('.folder').forEach(el=>el.onclick=()=>{selected=el.dataset.folder;render()});$('folderCount').textContent=folders.length}
 function render(){renderFolders();const q=$('search').value.toLowerCase();const visible=items.filter(x=>(selected==='Все звуки'||x.folder===selected)&&x.name.toLowerCase().includes(q));$('sectionTitle').textContent=selected;$('sectionCount').textContent=visible.length+' файлов';$('trackCount').textContent=items.length;$('playingCount').textContent=active.size;$('activeLabel').textContent=active.size+' активных';$('empty').classList.toggle('hidden',visible.length>0);$('tracks').className=view==='grid'?'grid':'list';$('tracks').innerHTML=visible.map(x=>view==='grid'?padHTML(x):rowHTML(x)).join('');visible.forEach(x=>{const el=document.querySelector('[data-id="'+x.id+'"]');if(el){el.onclick=e=>{if(e.target.closest('[data-action]'))return;play(x.id)};el.querySelectorAll('[data-action]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.action==='stop')stopRemote(x.id);if(b.dataset.action==='delete'&&!remote)deleteItem(x.id);if(b.dataset.action==='rename'&&!remote)renameItem(x.id)})}})}
@@ -89,4 +150,35 @@ async function renameItem(id){const x=items.find(i=>i.id===id),name=prompt('Но
 function stopRemote(id){command('stop',id)}
 async function addFolder(){const name=prompt('Название категории:');if(!name||!name.trim())return;const v=name.trim();if(!folders.includes(v)){await api('/api/folders',{method:'POST',body:JSON.stringify({name:v})});folders.push(v);selected=v;render()}}
 $('fileInput').onchange=async e=>{const files=[...e.target.files];try{await upload(files)}catch(err){alert('Не удалось добавить аудио. '+err.message);console.error(err)}finally{e.target.value=''}};$('newFolderBtn').onclick=addFolder;$('addFolder').onclick=addFolder;$('search').oninput=render;$('gridBtn').onclick=()=>{view='grid';$('gridBtn').classList.add('active');$('listBtn').classList.remove('active');render()};$('listBtn').onclick=()=>{view='list';$('listBtn').classList.add('active');$('gridBtn').classList.remove('active');render()};$('stopAll').onclick=stopAll;$('masterVol').oninput=e=>{if(remote)command('volume',null,+e.target.value);else setVolume(+e.target.value)};init();
-</script></body></html>
+</script>
+<script>
+let bankData=[],currentBankId=null,editingSlot=null,bankSaveTimer=null,soniqAddresses=[];
+const bankDefaultColors=['#6650a4','#24677a','#8b5636','#356b51','#87466b','#52639a'];
+const currentBank=()=>bankData.find(b=>b.id===currentBankId)||bankData[0];
+async function saveBanks(){try{const r=await api('/api/banks',{method:'PUT',body:JSON.stringify({banks:bankData})});bankData=r.banks;renderBankUI()}catch(e){alert('Не удалось сохранить банки: '+e.message)}}
+function renderBankUI(){
+ const tabs=$('bankTabs'),grid=$('padBank'),b=currentBank();if(!b){grid.innerHTML='';return}
+ tabs.innerHTML=bankData.map((x,i)=>'<button class="bank-tab '+(x.id===b.id?'active':'')+'" data-bank="'+x.id+'">'+esc(x.name)+' <span class="move">'+(i+1)+'</span></button>').join('');
+ tabs.querySelectorAll('[data-bank]').forEach(el=>el.onclick=()=>{currentBankId=el.dataset.bank;renderBankUI()});
+ grid.innerHTML=b.pads.map((p,i)=>{const track=items.find(x=>x.id===p.audioId),label=p.name||track?.name||'',playing=!!(p.audioId&&active.has(p.audioId));return '<div class="soniq-pad '+(!p.audioId?'empty':'')+' '+(playing?'playing':'')+'" data-slot="'+i+'" style="background:'+(p.audioId?'linear-gradient(145deg,'+p.color+',#161d2a)':'linear-gradient(145deg,#1b2432,#101620)')+'"><span class="pad-num">'+String(i+1).padStart(2,'0')+'</span><button class="pad-edit" data-edit="'+i+'" title="Настроить">✎</button><span class="pad-glyph">'+(p.audioId?'♫':'＋')+'</span><span class="'+(label?'pad-label':'pad-empty-label')+'">'+(label?esc(label):'Пустой пэд')+'</span></div>'}).join('');
+ grid.querySelectorAll('[data-slot]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-edit]'))return;const p=b.pads[+el.dataset.slot];if(p.audioId)play(p.audioId);else openPadEditor(+el.dataset.slot)});
+ grid.querySelectorAll('[data-edit]').forEach(el=>el.onclick=e=>{e.stopPropagation();openPadEditor(+el.dataset.edit)});
+}
+function openPadEditor(slot){editingSlot=slot;const p=currentBank().pads[slot];$('editorTitle').textContent='Пэд №'+(slot+1);$('padAudio').innerHTML='<option value="">— Не назначен —</option>'+items.map(x=>'<option value="'+x.id+'">'+esc(x.name)+' · '+esc(x.folder)+'</option>').join('');$('padAudio').value=p.audioId||'';$('padName').value=p.name||'';$('padColor').value=p.color||'#6650a4';$('padEditor').hidden=false}
+$('padCancel').onclick=()=>$('padEditor').hidden=true;
+$('padSave').onclick=async()=>{const p=currentBank().pads[editingSlot];p.audioId=$('padAudio').value||null;p.name=$('padName').value.trim();p.color=$('padColor').value;$('padEditor').hidden=true;await saveBanks()};
+$('bankAdd').onclick=async()=>{const name=prompt('Название новой вкладки:','Новый банк');if(!name||!name.trim())return;const pads=Array.from({length:36},(_,slot)=>({slot,audioId:null,name:'',color:bankDefaultColors[bankData.length%bankDefaultColors.length]}));const b={id:crypto.randomUUID(),name:name.trim().slice(0,60),pads};bankData.push(b);currentBankId=b.id;await saveBanks()};
+$('bankRename').onclick=async()=>{const b=currentBank();if(!b)return;const name=prompt('Название вкладки:',b.name);if(name&&name.trim()){b.name=name.trim().slice(0,60);await saveBanks()}};
+async function moveBank(delta){const i=bankData.findIndex(x=>x.id===currentBankId),j=i+delta;if(j<0||j>=bankData.length)return;[bankData[i],bankData[j]]=[bankData[j],bankData[i]];await saveBanks()}
+$('bankLeft').onclick=()=>moveBank(-1);$('bankRight').onclick=()=>moveBank(1);
+$('connectButton').onclick=()=>{$('connectAddresses').innerHTML=soniqAddresses.length?soniqAddresses.map(ip=>'<div>http://'+ip+':3180/?remote=1</div>').join(''):'Компьютер не обнаружил адрес Wi-Fi сети.';$('connectPanel').hidden=false};
+$('connectClose').onclick=()=>$('connectPanel').hidden=true;
+async function loadBankData(){try{bankData=await api('/api/banks');const info=await api('/api/info');soniqAddresses=info.addresses||[];if(!currentBankId||!bankData.some(x=>x.id===currentBankId))currentBankId=bankData[0]?.id;renderBankUI()}catch(e){console.error(e)}}
+document.body.classList.add('soniq-bank');
+render = function(){renderBankUI();$('trackCount').textContent=items.length;$('playingCount').textContent=active.size;$('activeLabel').textContent=active.size+' активных'};
+const originalConnect=connect;
+connect=function(){originalConnect();};
+loadBankData();
+</script>
+
+</body></html>
