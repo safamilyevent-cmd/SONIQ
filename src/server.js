@@ -43,7 +43,7 @@ function createServer() {
     });
 
     app.use(express.json({ limit:'2mb' }));
-    app.use(express.static(path.join(__dirname, '..', 'public')));
+    app.use(express.static(process.env.SONIQ_UI_DIR || path.join(__dirname, '..', 'public')));
     app.get('/api/info', (req,res) => {
       const addresses = [];
       for (const list of Object.values(os.networkInterfaces())) for (const item of (list || [])) {
