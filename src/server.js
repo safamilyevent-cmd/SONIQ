@@ -52,7 +52,6 @@ function createServer() {
     app.get('/api/banks', (req,res) => res.json(banks));
     app.put('/api/banks', (req,res) => {
       if (!Array.isArray(req.body.banks)) return res.status(400).json({error:'banks must be an array'});
-      if (req.body.banks.length > 100) return res.status(400).json({error:'Too many banks'});
       const seen = new Set();
       const next = req.body.banks.map((bank,index) => {
         const id = String(bank.id || crypto.randomUUID());
